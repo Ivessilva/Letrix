@@ -1,6 +1,8 @@
-# Letrix · Gramática em Jogo
+# Letrix · Gramática em jogo
 
 Jogo interativo para aprender português no nível avançado, seguindo a norma-padrão brasileira e o Acordo Ortográfico de 1990. Cada regra vem com a explicação do porquê, e o visual imita uma folha de caderno amassada, escrita a caneta e a lápis.
+
+**Jogue agora:** https://ivessilva.github.io/Letrix/
 
 ## O que tem no jogo
 
@@ -8,25 +10,22 @@ Jogo interativo para aprender português no nível avançado, seguindo a norma-p
 - **Manual completo** com 103 regras, exemplos e busca.
 - **Tipos de desafio:** múltipla escolha, encontrar o erro, reescrever digitando, pôr vírgulas e montar a frase.
 - **Desafio do dia**, modo **Relâmpago** de 60 segundos e **Revisão** dos erros.
-- **Prova escrita** com nota de 0 a 10.
-- **Pontuação de aprendizado** de 0 a 100 e domínio por capítulo.
-- **Corretor de textos com IA** e **comparativo entre textos** para acompanhar a evolução da escrita.
-- XP, níveis, estrelas e sequência de dias.
+- **Prova escrita** com nota de 0 a 10, corrigida na hora.
+- **Corretor de textos** que procura dezenas de erros frequentes, explica cada um e indica o capítulo para estudar.
+- **Pontuação de aprendizado** de 0 a 100, domínio por capítulo e **comparativo entre textos** para acompanhar a evolução da escrita.
+- **Perfis:** várias pessoas podem jogar no mesmo navegador, cada uma com o próprio progresso.
+- **Exportar e importar progresso** para continuar em outro aparelho.
 
 ## Como rodar
 
-O jogo inteiro é um único arquivo, `index.html`. Abra o arquivo no navegador ou publique a pasta em qualquer hospedagem de site estático.
+O jogo inteiro é um único arquivo, `index.html`, sem servidor e sem dependências. Abra o arquivo no navegador ou publique a pasta em qualquer hospedagem de site estático, como o GitHub Pages.
 
-## Recursos que dependem do Claude
+O progresso fica salvo no próprio navegador (localStorage). Nada é enviado para servidores.
 
-O app foi criado como artifact no claude.ai. Três recursos usam a plataforma do Claude e só funcionam quando o jogo é aberto por lá:
+## Sobre o corretor
 
-- entrar com a conta e salvar o progresso nela;
-- o corretor de textos com IA e a análise da evolução da escrita;
-- a correção, por IA, das perguntas de explicação na prova escrita.
-
-Fora do claude.ai, o jogo funciona no modo "Continuar só neste aparelho", com o progresso salvo no navegador. A prova escrita usa apenas as questões de reescrita, que o próprio app corrige.
+O corretor funciona com regras fixas, sem inteligência artificial. Ele reconhece erros frequentes, como "fazem dois anos", "haviam muitas pessoas", "a nível de", "há anos atrás", crase antes de verbo e acentos esquecidos, mas não substitui uma revisão completa.
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puros, sem dependências. Fontes Caveat e Patrick Hand, do Google Fonts.
+HTML, CSS e JavaScript puros. Fontes Caveat e Patrick Hand, do Google Fonts.
