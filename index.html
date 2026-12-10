@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gramática em Jogo</title>
-<meta name="claude:search" content="Jogo interativo para aprender português avançado em 13 capítulos, da acentuação à sintaxe. O jogador estuda regras com o porquê, joga desafios de vários formatos, faz provas escritas com nota de 0 a 10 e acompanha uma pontuação de aprendizado por capítulo. Um corretor com IA revisa textos e um painel de progresso compara textos antigos e novos para mostrar a evolução da escrita. Abre numa tela de entrada em forma de ficha de caderno, onde a pessoa escolhe como ser chamada e salva o progresso na conta ou no aparelho. Visual de folha de caderno amassada com letra de caneta e lápis. Quiz de gramática, simulado, manual da norma-padrão.">
+<title>Letrix</title>
+<meta name="claude:search" content="Letrix é um jogo interativo para aprender português avançado em 13 capítulos, da acentuação à sintaxe. O jogador estuda regras com o porquê, joga desafios de vários formatos, faz provas escritas com nota de 0 a 10 e acompanha uma pontuação de aprendizado por capítulo. Um corretor com IA revisa textos e um painel de progresso compara textos antigos e novos para mostrar a evolução da escrita. Abre numa tela de entrada em forma de ficha de caderno, onde a pessoa escolhe como ser chamada e salva o progresso na conta ou no aparelho. Visual de folha de caderno amassada com letra de caneta e lápis. Quiz de gramática, simulado, manual da norma-padrão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -43,8 +43,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <style>
 .top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .tin{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.logo{display:flex;gap:10px;align-items:center;color:var(--cob);text-decoration:none;font:800 20px Caveat,cursive;margin-right:auto}
-.logo svg{width:34px;height:34px;color:var(--cob);--c:var(--sun);border-radius:8px}
+.logo{display:flex;gap:10px;align-items:center;color:var(--cob);text-decoration:none;font:700 36px/1 Caveat,cursive;margin-right:auto;text-shadow:none}
+.logo svg{width:40px;height:40px;color:var(--cob);--c:var(--sun);border-radius:8px}
 .nav{display:flex;gap:2px;flex-wrap:wrap}
 .nav button{background:none;border:0;color:var(--mut);min-height:44px;padding:8px 12px;border-radius:12px;font-weight:700}
 .nav button:hover{color:var(--ink)}
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .xpbar i{display:block;height:100%;background:var(--ok)}
 </style>
 <header class="top"><div class="tin">
-<a class="logo" href="#" data-v="map"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="var(--tile)"/><use href="#az0" width="50" height="50"/><use href="#az0" width="50" height="50" transform="rotate(90 50 50)"/><use href="#az0" width="50" height="50" transform="rotate(180 50 50)"/><use href="#az0" width="50" height="50" transform="rotate(270 50 50)"/></svg>Gramática em Jogo</a>
+<a class="logo" href="#" data-v="map"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="var(--tile)"/><use href="#az0" width="50" height="50"/><use href="#az0" width="50" height="50" transform="rotate(90 50 50)"/><use href="#az0" width="50" height="50" transform="rotate(180 50 50)"/><use href="#az0" width="50" height="50" transform="rotate(270 50 50)"/></svg>Letrix</a>
 <nav class="nav" aria-label="Seções"><button data-v="map">Mapa</button><button data-v="manual">Manual</button><button data-v="flash">Relâmpago</button><button data-v="prova">Prova</button><button data-v="fixer">Corretor IA</button><button data-v="prog">Progresso</button><button data-v="rev">Revisão<b id="nrev" hidden></b></button></nav>
 <div class="stats" id="stats"></div>
 </div></header>
@@ -184,7 +184,7 @@ h1{font-size:clamp(44px,6vw,64px)!important}
 .gate .nav,.gate #stats{display:none}
 .login{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100vh - 160px)}
 @media(max-width:820px){.login{grid-template-columns:minmax(0,1fr)}}
-.lg-title{font-size:clamp(60px,10vw,112px)!important;color:var(--cob);transform:rotate(-2deg);transform-origin:left;margin:0 0 6px}
+.lg-title{font-size:clamp(110px,19vw,230px)!important;line-height:.9!important;letter-spacing:.01em;color:var(--cob);transform:rotate(-2deg);transform-origin:left;margin:0 0 6px}
 .lg-sub{font-size:21px;max-width:44ch;margin:0}
 .stickers{display:flex;gap:14px;margin:26px 0 18px}
 .stk{display:block;width:clamp(76px,11vw,104px);border-radius:12px;overflow:hidden;box-shadow:0 8px 16px -10px rgba(0,0,0,.5);background:var(--card);padding:5px}
@@ -230,7 +230,7 @@ h1{font-size:clamp(44px,6vw,64px)!important}
 .txtbox{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:14px 16px;font-size:15px;max-height:260px;overflow:auto}
 .foot{color:var(--mut);font-size:16px;text-align:center;padding:30px 16px 40px}
 .hint{color:var(--mut);font-size:15px;margin-top:14px}
-@media(max-width:600px){.stats{width:100%;gap:6px}.xpbar,.hint{display:none}.nav button{padding:6px 9px;font-size:15px}.logo{font-size:18px}}
+@media(max-width:600px){.stats{width:100%;gap:6px}.xpbar,.hint{display:none}.nav button{padding:6px 9px;font-size:15px}.logo{font-size:32px}}
 </style>
 <p class="foot">Baseado na norma-padrão brasileira e no Acordo Ortográfico de 1990. Seu progresso fica salvo neste navegador. O corretor usa IA e pode errar: confira as sugestões.</p>
 
@@ -580,10 +580,10 @@ const fixS=o=>{const d={xp:0,stars:{},miss:[],streak:0,last:'',best:0,daily:{},a
 const acctP=(async()=>{try{if(!window.claude||!window.claude.use)return null;const r=await withTimeout(Promise.all([window.claude.use('db'),window.claude.use('user')]),10000);if(!r||!r[0]||!r[1])return null;const [db,user]=r;const id=await user.id();if(!id)return null;let name='';try{const ps=await user.profiles([id]);name=(ps&&ps[id]&&ps[id].name)||''}catch(e){}return {db,user,id,name}}catch(e){return null}})();
 async function flush(){if(writing||!dirty||!dbDoc)return;writing=true;dirty=false;try{const {texts,...rest}=S;await dbDoc.set(JSON.parse(JSON.stringify(rest)))}catch(e){dirty=true}writing=false;if(dirty)saveT=setTimeout(flush,4000)}
 function saveText(rec,removed){if(MODE!=='conta'||!txtCol)return;txtCol.doc(String(rec.id)).set(rec).catch(()=>{});removed.forEach(t=>txtCol.doc(String(t.id)).delete().catch(()=>{}))}
-const login=v=>`<section class="band wrap login"><div class="lg-left"><p class="kick" style="font-size:20px">Caderno de</p><h1 class="lg-title">Gramática em Jogo</h1><p class="lg-sub">Todas as regras da norma culta com o porquê de cada uma, em forma de jogo. Estude, jogue, faça provas e veja sua escrita evoluir.</p>
+const login=v=>`<section class="band wrap login"><div class="lg-left"><p class="kick" style="font-size:20px">Gramática em jogo</p><h1 class="lg-title">Letrix</h1><p class="lg-sub">Todas as regras da norma culta com o porquê de cada uma, em forma de jogo. Estude, jogue, faça provas e veja sua escrita evoluir.</p>
   <div class="stickers">${[0,1,2].map(i=>`<span class="stk" style="--h:${HUE[[0,1,2][i]*4%13]}">${tileSvg(i,i===1)}</span>`).join('')}</div>
   <ul class="lg-feat"><li>13 capítulos e 113 desafios</li><li>Prova escrita com nota de 0 a 10</li><li>Corretor de textos com IA</li><li>Pontuação de aprendizado e evolução da escrita</li></ul></div>
-  <div class="ficha"><h2>Entrar no caderno</h2><label class="lbl">Como quer ser chamado?<input id="nick" class="search" maxlength="24" autocomplete="nickname" placeholder="Seu nome ou apelido" value="${esc(S.nick)}"></label>
+  <div class="ficha"><h2>Entrar no Letrix</h2><label class="lbl">Como quer ser chamado?<input id="nick" class="search" maxlength="24" autocomplete="nickname" placeholder="Seu nome ou apelido" value="${esc(S.nick)}"></label>
   <div id="acct">${v||'<p class="load" style="margin:6px 0">Verificando sua conta...</p>'}</div>
   <p class="or">ou</p><button class="btn ghost" id="enterLocal" style="width:100%">Continuar só neste aparelho</button>
   <p class="lg-note">Na conta, seu progresso fica guardado e aparece em qualquer aparelho em que você abrir o app; só você vê. Neste aparelho, ele fica salvo apenas neste navegador.</p></div></section>`;
