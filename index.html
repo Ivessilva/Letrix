@@ -181,9 +181,15 @@ h1{font-size:clamp(44px,6vw,64px)!important}
 .bad{text-decoration-color:var(--cor);text-decoration-thickness:2px}
 .st{text-shadow:none}
 .xpbar i,.prog i,.bt i{background-image:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.25) 6px 9px)}
-.gate .nav,.gate #stats{display:none}
-.login{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100vh - 160px)}
-@media(max-width:820px){.login{grid-template-columns:minmax(0,1fr)}}
+.gate .nav,.gate #stats,.gate .top,.gate .foot{display:none}
+.login{display:grid;place-items:center;min-height:calc(100vh - 160px)}
+.lg-box{width:min(100%,400px);text-align:center}
+.lg-box .lg-title{transform:rotate(-2deg);transform-origin:center;font-size:clamp(96px,22vw,150px)!important}
+.lg-box .lg-sub{margin:0 auto 30px;font-size:22px}
+.lg-box .ficha{text-align:left}
+.lg-box .search{width:100%;max-width:none;margin:0 0 12px;box-sizing:border-box}
+.lg-box .profs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lg-box .lg-note:empty{display:none}
 .lg-title{font-size:clamp(110px,19vw,230px)!important;line-height:.9!important;letter-spacing:.01em;color:var(--cob);transform:rotate(-2deg);transform-origin:left;margin:0 0 6px}
 .lg-sub{font-size:21px;max-width:44ch;margin:0}
 .stickers{display:flex;gap:14px;margin:26px 0 18px}
@@ -655,17 +661,16 @@ const fixS=o=>Object.assign({xp:0,stars:{},miss:[],streak:0,last:'',best:0,daily
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 function profs(){let p=lsGet('letrix-profiles',null);if(!p){p=[];const old=lsGet('gej1',null);if(old&&(old.xp||Object.keys(old.stars||{}).length)){const id='p'+Date.now();p.push({id,nick:old.nick||'Meu perfil'});lsSet('letrix-p-'+id,old)}lsSet('letrix-profiles',p)}return p}
-const login=()=>{const ps=profs();return `<section class="band wrap login"><div class="lg-left"><p class="kick" style="font-size:20px">Gramática em jogo</p><h1 class="lg-title">Letrix</h1><p class="lg-sub">Todas as regras da norma culta com o porquê de cada uma, em forma de jogo. Estude, jogue, faça provas e veja sua escrita evoluir.</p>
-  <div class="stickers">${[0,1,2].map(i=>`<span class="stk" style="--h:${HUE[i*4%13]}">${tileSvg(i,i===1)}</span>`).join('')}</div>
-  <ul class="lg-feat"><li>13 capítulos e 113 desafios</li><li>Prova escrita com nota de 0 a 10</li><li>Corretor de textos com ${RULES.length} verificações</li><li>Pontuação de aprendizado e evolução da escrita</li></ul></div>
-  <div class="ficha"><h2>Entrar no Letrix</h2>
-  ${ps.length?`<p class="lbl" style="margin:0 0 8px">Continuar como:</p><div class="profs">${ps.map(p=>`<button class="btn ghost" data-prof="${esc(p.id)}">${esc(p.nick)}</button>`).join('')}</div><p class="or">ou crie um novo perfil</p>`:''}
-  <label class="lbl">Como quer ser chamado?<input id="nick" class="search" maxlength="24" autocomplete="nickname" placeholder="Seu nome ou apelido"></label>
-  <button class="btn" id="newProf" style="width:100%">Criar perfil e começar</button><p id="lmsg" class="lg-note" style="color:var(--cor)"></p>
-  <p class="lg-note">Cada perfil guarda o próprio progresso neste navegador. Para continuar em outro aparelho, use Exportar e Importar na tela Progresso.</p></div></section>`};
+const login=()=>{const ps=profs();return `<section class="band wrap login"><div class="lg-box">
+  <h1 class="lg-title">Letrix</h1><p class="lg-sub">Aprenda português jogando.</p>
+  <div class="ficha">
+  ${ps.length?`<div class="profs">${ps.map(p=>`<button class="btn ghost" data-prof="${esc(p.id)}">${esc(p.nick)}</button>`).join('')}</div><p class="or">ou</p>`:''}
+  <input id="nick" class="search" maxlength="24" autocomplete="nickname" placeholder="Seu nome" aria-label="Seu nome">
+  <button class="btn" id="newProf" style="width:100%">Entrar</button><p id="lmsg" class="lg-note" style="color:var(--cor)"></p></div></div></section>`};
 function gate(){document.body.classList.add('gate');stop();P=null;T=null;app.innerHTML=login();window.scrollTo(0,0)}
 function enterProfile(id){const p=profs().find(x=>x.id===id);if(!p)return gate();CUR=id;S=fixS(lsGet('letrix-p-'+id,{}));S.nick=p.nick;lsSet('letrix-cur',id);enterApp()}
-function newProfile(){const nk=(document.getElementById('nick').value||'').trim();if(!nk){document.getElementById('lmsg').textContent='Escreva um nome ou apelido.';return}const ps=profs();const id='p'+Date.now();ps.push({id,nick:nk.slice(0,24)});lsSet('letrix-profiles',ps);lsSet('letrix-p-'+id,fixS({nick:nk}));enterProfile(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='nick'){e.preventDefault();newProfile()}});
+function newProfile(){const nk=(document.getElementById('nick').value||'').trim();if(!nk){document.getElementById('lmsg').textContent='Escreva seu nome.';return}const ps=profs();const id='p'+Date.now();ps.push({id,nick:nk.slice(0,24)});lsSet('letrix-profiles',ps);lsSet('letrix-p-'+id,fixS({nick:nk}));enterProfile(id)}
 function enterApp(){document.body.classList.remove('gate');stats();map();window.scrollTo(0,0)}
 function logout(){save();CUR=null;try{localStorage.removeItem('letrix-cur')}catch(e){}gate()}
 function start(){const c=lsGet('letrix-cur',null);if(c&&profs().some(p=>p.id===c))enterProfile(c);else gate()}
