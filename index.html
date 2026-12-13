@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Letrix</title>
 <meta name="description" content="Letrix: jogo para aprender português avançado, com 13 capítulos de gramática, desafios, prova escrita, corretor de textos e acompanhamento da evolução da escrita.">
+<meta name="theme-color" content="#1f45b5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Letrix">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Letrix">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ivessilva.github.io/Letrix/">
+<meta property="og:title" content="Letrix · Aprenda português avançado jogando">
+<meta property="og:description" content="Jogo para aprender português avançado: 13 capítulos de gramática, desafios, prova escrita com nota e corretor de textos. Grátis.">
+<meta property="og:image" content="https://ivessilva.github.io/Letrix/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Letrix escrito a caneta azul numa folha de caderno">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Letrix · Aprenda português avançado jogando">
+<meta name="twitter:description" content="Jogo para aprender português avançado: 13 capítulos de gramática, desafios, prova escrita com nota e corretor de textos. Grátis.">
+<meta name="twitter:image" content="https://ivessilva.github.io/Letrix/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -966,10 +986,11 @@ ${ex.map((x,k)=>`<item ${k+1}>\nRegra: ${x.it.r[0]} (${M[x.it.m].n})\nReferênci
   if(graded.length){S.tests.push({ts:Date.now(),n:nota,q:graded.length});S.tests=S.tests.slice(-40)}
   const xp=Math.round(nota*5);S.xp+=xp;const dt=day(0);if(S.last!==dt){S.streak=S.last===day(1)?S.streak+1:1;S.last=dt}
   save();stats();T=null;const L=learn();
+  SHARE=`Tirei ${nota.toFixed(1).replace('.',',')} na prova escrita de português do Letrix.`;
   const tag=sc=>sc===1?'<span class="tg ok2">Certa</span>':sc===.5?'<span class="tg mid">Meio certo</span>':sc===0?'<span class="tg no2">Errada</span>':'<span class="tg">Não corrigida</span>';
   app.innerHTML=`<section class="band playw res"><div class="card"><div class="big pop" style="letter-spacing:0">${nota.toFixed(1)}</div><h1>${nota>=9?'Excelente!':nota>=7?'Muito bem!':nota>=5?'No caminho certo':'Vamos reforçar o estudo'}</h1>
   <p style="color:var(--mut)">${graded.length} de ${t.items.length} questões corrigidas · +${xp} XP · Pontuação de aprendizado: <strong>${before} → ${L.score}</strong></p>
-  <div class="acts"><button class="btn" data-v="prova">Nova prova</button><button class="btn ghost" data-v="prog">Ver meu progresso</button></div>
+  <div class="acts"><button class="btn" data-v="prova">Nova prova</button><button class="btn ghost" data-v="prog">Ver meu progresso</button><button class="btn ghost" data-share="1">Compartilhar resultado</button></div>
   <div class="miss">${t.items.map((it,i)=>`<article><p class="kick" style="color:${HUE[it.m]}">${M[it.m].n} ${tag(res[i].sc)}</p><p><strong>${it.prompt}</strong></p><p>Sua resposta: ${esc(t.ans[i])||'<em>em branco</em>'}</p>${it.k==='rew'?(res[i].sc?'':`<p class="c">Esperado: ${it.ans[0]}</p><p style="color:var(--mut)">${it.q.e}</p>`):`${res[i].c?`<p style="color:var(--mut)">${esc(res[i].c)}</p>`:'<p style="color:var(--mut)">A IA não estava disponível para corrigir esta questão; ela não entrou na nota.</p>'}<p class="c">Referência: ${it.r[1]}</p>`}</article>`).join('')}</div></div></section>`;
   window.scrollTo(0,0);
 }
@@ -1076,9 +1097,20 @@ function finish(){
   else if(p.mode==='daily'){if(S.daily[t]==null)p.xp+=30;S.daily={[t]:p.ok};big=`<div class="big pop" style="letter-spacing:0">${p.ok}/5</div>`;head=p.ok===5?'Dia perfeito!':'Desafio do dia concluído'}
   else{big=`<div class="big pop" style="letter-spacing:0">${p.ok}/${total}</div>`;head=p.ok===total?'Revisão limpa!':'Revisão concluída'}
   S.xp+=p.xp;save();stats();
+  SHARE=p.mode==='flash'?`Fiz ${p.ok} ${p.ok===1?'acerto':'acertos'} em 60 segundos no Relâmpago do Letrix. Consegue bater?`:p.mode==='daily'?`Acertei ${p.ok} de 5 no Desafio do dia do Letrix.`:p.mode==='mod'?`Acertei ${p.ok} de ${total} em ${M[p.mi].n} no Letrix.`:`Acertei ${p.ok} de ${total} na revisão do Letrix.`;
   app.innerHTML=`<section class="band playw res"><div class="card">${big}<h1>${head}</h1><p style="color:var(--mut)">Você acertou <strong>${p.ok}</strong> de ${total} e ganhou <strong>${p.xp} XP</strong>${p.mode==='daily'?' (com bônus do dia)':''}. Sequência: <strong>${S.streak}</strong> ${S.streak===1?'dia':'dias'}.</p>
-  <div class="acts">${p.mode==='mod'?`<button class="btn" data-play="${p.mi}">Jogar de novo</button><button class="btn ghost" data-mod="${p.mi}">Reler as regras</button>`:p.mode==='flash'?`<button class="btn" data-v="flash">Mais uma rodada</button>`:p.mode==='rev'?`<button class="btn" data-v="rev">Ver revisão</button>`:''}<button class="btn ghost" data-v="map">Mapa</button></div>
+  <div class="acts">${p.mode==='mod'?`<button class="btn" data-play="${p.mi}">Jogar de novo</button><button class="btn ghost" data-mod="${p.mi}">Reler as regras</button>`:p.mode==='flash'?`<button class="btn" data-v="flash">Mais uma rodada</button>`:p.mode==='rev'?`<button class="btn" data-v="rev">Ver revisão</button>`:''}<button class="btn ghost" data-v="map">Mapa</button><button class="btn ghost" data-share="1">Compartilhar resultado</button></div>
   ${p.wrong.length?`<div class="miss"><h2 style="font-size:24px">O que revisar</h2>${p.wrong.map(q=>`<article><p class="kick" style="color:${HUE[q.m]}">${M[q.m].n}</p><p>${qText(q)}</p><p class="c">${answerText(q)}</p><p style="color:var(--mut)">${q.e}</p></article>`).join('')}</div>`:''}</div></section>`;
+}
+
+/* ---------- Compartilhar resultado ---------- */
+let SHARE='';
+const SITE='https://ivessilva.github.io/Letrix/';
+async function shareResult(b){
+  const text=SHARE+' Jogue grátis:';
+  if(navigator.share){try{await navigator.share({title:'Letrix',text,url:SITE});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+SITE);b.textContent='Copiado!';toast('Resultado copiado. Cole no WhatsApp ou onde quiser.')}
+  catch(e){window.open('https://wa.me/?text='+encodeURIComponent(text+' '+SITE),'_blank','noopener')}
 }
 
 function go(v){
@@ -1094,7 +1126,7 @@ function go(v){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-v],[data-mod],[data-play],[data-jump],[data-check],[data-g],[data-p],[data-b],[data-chs],[data-chall],[data-size],[data-pnav],.opt,.tok,#next,#fix,#copy,#pstart,[data-prof],#newProf,#exp,[data-ltab],[data-look],#pinok,#gbtn,#fbtn,#vbtn,#cok,#ccancel');if(!b||b.disabled)return;
+  const b=e.target.closest('[data-v],[data-mod],[data-play],[data-jump],[data-check],[data-g],[data-p],[data-b],[data-chs],[data-chall],[data-size],[data-pnav],[data-share],.opt,.tok,#next,#fix,#copy,#pstart,[data-prof],#newProf,#exp,[data-ltab],[data-look],#pinok,#gbtn,#fbtn,#vbtn,#cok,#ccancel');if(!b||b.disabled)return;
   if(b.matches('a'))e.preventDefault();
   if(b.dataset.v)go(b.dataset.v);
   else if(b.dataset.mod){stop();P=null;mod(+b.dataset.mod);window.scrollTo(0,0)}
@@ -1104,6 +1136,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.chall!=null){provaSel=new Set(b.dataset.chall==='1'?M.map((_,i)=>i):[]);provaSetup()}
   else if(b.dataset.size){S.psize=+b.dataset.size;save();document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(b.dataset.pnav)pnav(+b.dataset.pnav);
+  else if(b.dataset.share)shareResult(b);
   else if(b.id==='pstart')provaStart();
   else if(b.dataset.prof)pickProfile(b.dataset.prof);
   else if(b.dataset.ltab){LTAB=b.dataset.ltab;LPIN=null;gate();if(LTAB==='criar')document.getElementById('nick').focus()}
@@ -1134,6 +1167,7 @@ document.addEventListener('keydown',e=>{
 });
 start();
 }
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
